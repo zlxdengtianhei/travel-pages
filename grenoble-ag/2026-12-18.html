@@ -80,6 +80,9 @@ h2{font-size:var(--heading-3-size);font-weight:var(--heading-3-weight);margin:0 
 .key{list-style:none;display:flex;flex-wrap:wrap;gap:var(--step-1) var(--step-4);margin:var(--step-3) 0 0;padding:0;font-size:var(--label-size)}
 .key li{display:inline-flex;align-items:center;gap:var(--step-2)}
 .plate .note{display:block;margin:var(--step-2) 0 0;font-size:var(--label-size);color:var(--ink-2)}
+.unplaced{list-style:none;margin:var(--step-2) 0 0;padding:var(--step-2) 0 0;border-top:1px solid var(--line);display:grid;gap:var(--step-1);font-size:var(--label-size)}
+.unplaced li{display:flex;flex-wrap:wrap;align-items:center;gap:var(--step-1) var(--step-2)}
+.unplaced .up-name{color:var(--ink)}
 .leaflet-marker-icon.pinmark{background:none;border:0;display:grid;place-items:center}
 /* the map library's own controls, set to the scheme's values */
 .plate .leaflet-container{font-family:var(--body-font);font-size:var(--label-size)}
@@ -107,7 +110,9 @@ h2{font-size:var(--heading-3-size);font-weight:var(--heading-3-weight);margin:0 
 .pl .pin{margin-top:var(--step-1)}
 .timeline .pl,.fold .pl{display:block}
 .or{display:block;margin:var(--step-1) 0 var(--step-1) var(--step-7);color:var(--ink-2)}
-.gmap{white-space:nowrap}
+.gmap,.plink,.plink-wrap{white-space:nowrap}
+.note-stop{display:block}
+.note-stop small{display:block;color:var(--ink-2);font-size:var(--label-size)}
 .who{display:inline-block;font-size:var(--label-size);color:var(--ink-2);border:1px solid var(--line);border-radius:var(--r-panel);padding:0 var(--step-2);margin-left:var(--step-1)}
 .legs .seg{display:flex;align-items:center;margin-bottom:var(--step-1)}
 .legs .seg i{display:block;width:12px;border-top:2px solid var(--pin)}
@@ -212,7 +217,7 @@ h1{font-size:var(--heading-2-size)}.daytitle{font-size:var(--heading-3-size)}
 
 <p class="crumb"><a href="index.html" data-lang-link>← <span class="zh" lang="zh-CN">总览</span><span class="en">Overview</span></a></p>
 <p class="kicker"><span class="zh" lang="zh-CN">第 3 天 · 周五</span><span class="en">Day 3 · Fri</span> · <span class="zh" lang="zh-CN">12月18日</span><span class="en">18 Dec</span></p>
-<h1 class="daytitle"><span class="zh" lang="zh-CN">单板第一次：Chamrousse（U-Glisse 16€，站内租板）</span><span class="en" lang="zh-CN">单板第一次：Chamrousse（U-Glisse 16€，站内租板）</span></h1>
+<h1 class="daytitle"><span class="zh" lang="zh-CN">周五待定：推荐不滑；想试单板见下</span><span class="en" lang="zh-CN">周五待定：推荐不滑；想试单板见下</span></h1>
 <p class="meta"></p>
 <div class="day with-figure">
 
@@ -221,14 +226,15 @@ h1{font-size:var(--heading-2-size)}.daytitle{font-size:var(--heading-3-size)}
 <div class="livemap" hidden></div>
 <ul class="key"><li><span class="pin mini fixed"></span><span class="zh" lang="zh-CN">要准时</span><span class="en">Fixed time</span></li><li><span class="pin mini visit"></span><span class="zh" lang="zh-CN">时间可挪</span><span class="en">Time can shift</span></li><li><span class="pin mini opt"></span><span class="zh" lang="zh-CN">几选一</span><span class="en">One of several</span></li></ul>
 <figcaption class="note"><span class="sketch-note"><span class="zh" lang="zh-CN">位置示意：按经纬度摆放，没有底图；网格每格 250 m。</span><span class="en">Position sketch from coordinates, no base map; grid squares are 250 m.</span></span> <span class="live-note" hidden><span class="zh" lang="zh-CN">地图底图：OpenStreetMap。钉的号同清单。</span><span class="en">Base map: OpenStreetMap. Pin numbers as in the lists.</span></span></figcaption>
+
 </figure>
-<script type="application/json" id="map-day">{"points": [{"label": "1", "shape": "visit", "lat": 45.12613, "lon": 5.87813, "zh": "Chamrousse 雪场", "en": "Chamrousse 雪场", "href": "https://www.google.com/maps/search/?api=1\u0026query=Chamrousse%201650%20%28Recoin%29", "external": true, "shift": 0}], "path": [[45.12613, 5.87813]], "branches": [], "dashed": false}</script></div>
+<script type="application/json" id="map-day">{"points": [{"label": "1", "shape": "visit", "lat": 45.12613, "lon": 5.87813, "zh": "Chamrousse 雪场", "en": "Chamrousse 雪场", "href": "https://www.google.com/maps/search/?api=1\u0026query=45.12613,5.87813", "external": true, "shift": 0}], "path": [[45.12613, 5.87813]], "branches": [], "dashed": false}</script></div>
 <div class="listcol">
 
 <section class="blk">
 <h2><span class="zh" lang="zh-CN">要去的地方</span><span class="en">Places to go</span></h2>
 <ul class="glist stops">
-<li class="visit estimated"><span class="t">09:20<i>–15:30</i></span><span class="tx"><span class="pl"><span class="pin visit">1</span><span class="pb"><b><span class="zh" lang="zh-CN">Chamrousse 雪场</span><span class="en" lang="zh-CN">Chamrousse 雪场</span></b><small>Chamrousse 1650 (Recoin)</small> <a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Chamrousse%201650%20%28Recoin%29" target="_blank" rel="noopener noreferrer"><span class="zh" lang="zh-CN">地图</span><span class="en">Map</span> ↗</a></span></span></span></li>
+<li class="visit estimated"><span class="t">09:20<i>–15:30</i></span><span class="tx"><span class="pl"><span class="pin visit">1</span><span class="pb"><b><span class="zh" lang="zh-CN">Chamrousse 雪场</span><span class="en" lang="zh-CN">Chamrousse 雪场</span></b><small>Chamrousse 1650 (Recoin)</small> <a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=45.12613,5.87813" target="_blank" rel="noopener noreferrer"><span class="zh" lang="zh-CN">地图</span><span class="en">Map</span> ↗</a> <span class="plink-wrap">· <a class="plink" href="https://www.chamrousse.com/tarifs-ski-alpin.html" target="_blank" rel="noopener noreferrer">chamrousse.com ↗</a></span></span></span></span></li>
 
 </ul>
 </section>
@@ -248,7 +254,7 @@ h1{font-size:var(--heading-2-size)}.daytitle{font-size:var(--heading-3-size)}
 
 <details class="fold"><summary><h2><span class="zh" lang="zh-CN">说明与下雨怎么办</span><span class="en">Notes and rain</span></h2></summary>
 <div class="in">
-<p><span class="zh" lang="zh-CN">花费约 46€：U-Glisse 一天 16€（只滑 4 小时可买 12€ 的 4 小时票）＋租单板和鞋 28€（网上价）＋Flexo 两趟各 1€（月票大概率能用，带 2€ 现金备着）＋TER 那段票（月票能不能用没核）。天气（Chamrousse 1650）：09:00 降水 3%、11:00 13%、13:00 35%、15:00 53%、17:00 45%，气温 2—5°C，风 8—16 km/h。雪况：12-13 skipass.com 记 2250 m 处 90 cm、1420 m 处 40 cm，开了一半多。 不去 Les 2 Alpes 的原因：Transaltitude 11/28—12/18 平日去程最早 11:00（12:42 到），回程只有早上 10:15，下午只能坐 T73＋T75 17:09 → 19:19（另买票）。 备选（用户 12-16 找到）：BlaBlaCar 拼车去 2A 11€/人，U-Glisse 2A 26.50€，回程 T73 17:03 → Bourg-d’Oisans 17:45，T75 17:50 → 格勒汽车站 19:19（Cars Région 按区收费，3 区 7.70€）；能带自己的板。周六 12/19 Chamrousse 全天降水概率 68—86%。</span><span class="en" lang="zh-CN">花费约 46€：U-Glisse 一天 16€（只滑 4 小时可买 12€ 的 4 小时票）＋租单板和鞋 28€（网上价）＋Flexo 两趟各 1€（月票大概率能用，带 2€ 现金备着）＋TER 那段票（月票能不能用没核）。天气（Chamrousse 1650）：09:00 降水 3%、11:00 13%、13:00 35%、15:00 53%、17:00 45%，气温 2—5°C，风 8—16 km/h。雪况：12-13 skipass.com 记 2250 m 处 90 cm、1420 m 处 40 cm，开了一半多。 不去 Les 2 Alpes 的原因：Transaltitude 11/28—12/18 平日去程最早 11:00（12:42 到），回程只有早上 10:15，下午只能坐 T73＋T75 17:09 → 19:19（另买票）。 备选（用户 12-16 找到）：BlaBlaCar 拼车去 2A 11€/人，U-Glisse 2A 26.50€，回程 T73 17:03 → Bourg-d’Oisans 17:45，T75 17:50 → 格勒汽车站 19:19（Cars Région 按区收费，3 区 7.70€）；能带自己的板。周六 12/19 Chamrousse 全天降水概率 68—86%。</span></p>
+<p><span class="zh" lang="zh-CN">12-17 更新：你没有 U-Glisse 卡；Flexo 周五的座还没订（12/17 07:25 那张是订错的，已在网站留言取消，8:00 后打 04 38 70 38 70 按 3 再按 3 确认）。推荐不滑（0€）。想试单板，两种走法：①2A 山脚免费传送带：BlaBlaCar 去 11€＋回程 T73 17:03 → Bourg-d’Oisans 换 T75 17:50 → 格勒汽车站 19:19（Cars Région 2 个区 6€）＋城里 La Boîte à Skis 单板加鞋 20€＝37€；②下面这条 Chamrousse 走法：雪场租板 28€＋初学区 Mini-domaine 18€＋Flexo 来回 0—2€＝46—48€（要先订 Flexo 08:55 去、15:40 回）。各种滑法的价目与计算器：https://zlxdengtianhei.github.io/travel-pages/grenoble-ski/ 。天气（Chamrousse 1650）：09:00 降水 3%、11:00 13%、13:00 35%、15:00 53%、17:00 45%，气温 2—5°C。雪况：12-13 skipass.com 记 2250 m 处 90 cm、1420 m 处 40 cm。</span><span class="en" lang="zh-CN">12-17 更新：你没有 U-Glisse 卡；Flexo 周五的座还没订（12/17 07:25 那张是订错的，已在网站留言取消，8:00 后打 04 38 70 38 70 按 3 再按 3 确认）。推荐不滑（0€）。想试单板，两种走法：①2A 山脚免费传送带：BlaBlaCar 去 11€＋回程 T73 17:03 → Bourg-d’Oisans 换 T75 17:50 → 格勒汽车站 19:19（Cars Région 2 个区 6€）＋城里 La Boîte à Skis 单板加鞋 20€＝37€；②下面这条 Chamrousse 走法：雪场租板 28€＋初学区 Mini-domaine 18€＋Flexo 来回 0—2€＝46—48€（要先订 Flexo 08:55 去、15:40 回）。各种滑法的价目与计算器：https://zlxdengtianhei.github.io/travel-pages/grenoble-ski/ 。天气（Chamrousse 1650）：09:00 降水 3%、11:00 13%、13:00 35%、15:00 53%、17:00 45%，气温 2—5°C。雪况：12-13 skipass.com 记 2250 m 处 90 cm、1420 m 处 40 cm。</span></p>
 <p><b><span class="zh" lang="zh-CN">下雨的话：</span><span class="en">If it rains: </span></b><span class="zh" lang="zh-CN">室内，不受雨影响</span><span class="en" lang="zh-CN">室内，不受雨影响</span></p>
 </div>
 </details>
@@ -280,17 +286,17 @@ h1{font-size:var(--heading-2-size)}.daytitle{font-size:var(--heading-3-size)}
 <p><span class="zh" lang="zh-CN">Flexo 57（前一天电话订座）Uriage Gare 游客中心门口 08:55 → Chamrousse 1650 Recoin 09:20；上车出示月票，或现金 1€</span><span class="en" lang="zh-CN">Flexo 57（前一天电话订座）Uriage Gare 游客中心门口 08:55 → Chamrousse 1650 Recoin 09:20；上车出示月票，或现金 1€</span></p>
 <p class="how"><span class="zh" lang="zh-CN">bus</span><span class="en">bus</span></p>
 
-<p><span class="pl"><span class="pb"><small>Uriage Gare (Office de Tourisme)</small> <a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Uriage%20Gare%20%28Office%20de%20Tourisme%29" target="_blank" rel="noopener noreferrer"><span class="zh" lang="zh-CN">地图</span><span class="en">Map</span> ↗</a></span></span></p>
+<p><span class="pl"><span class="pb"><small>Uriage Gare (Office de Tourisme)</small> <a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=45.144,5.828" target="_blank" rel="noopener noreferrer"><span class="zh" lang="zh-CN">地图</span><span class="en">Map</span> ↗</a></span></span></p>
 
 </li>
 
 <li class="visit estimated">
 <span class="time">09:20–15:30</span><span class="what"><span class="zh" lang="zh-CN">去玩</span><span class="en">Visit</span></span>
 <h4><span class="zh" lang="zh-CN">Chamrousse 雪场</span><span class="en" lang="zh-CN">Chamrousse 雪场</span></h4>
-<p><span class="zh" lang="zh-CN">09:20—09:45 在 Recoin 的 Sport 2000 取单板和鞋；09:45—15:15 滑（缆车 9:00—16:45），先在 Recoin 附近缓坡练；15:15 还板</span><span class="en" lang="zh-CN">09:20—09:45 在 Recoin 的 Sport 2000 取单板和鞋；09:45—15:15 滑（缆车 9:00—16:45），先在 Recoin 附近缓坡练；15:15 还板</span></p>
+<p><span class="zh" lang="zh-CN">09:20—09:45 在 Recoin 的 Sport 2000 取单板和鞋（网上 28€）；坐站内免费 1 号班车到 Roche Béranger，换 2 号到 Villages du Bachat；买初学区 Mini-domaine 一天 18€（带学生证，2001—2008 年生按 Jeune 价）；滑到 15:00，坐班车回 Recoin 还板</span><span class="en" lang="zh-CN">09:20—09:45 在 Recoin 的 Sport 2000 取单板和鞋（网上 28€）；坐站内免费 1 号班车到 Roche Béranger，换 2 号到 Villages du Bachat；买初学区 Mini-domaine 一天 18€（带学生证，2001—2008 年生按 Jeune 价）；滑到 15:00，坐班车回 Recoin 还板</span></p>
 
 
-<p><span class="pl"><span class="pb"><small>Chamrousse 1650 (Recoin)</small> <a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Chamrousse%201650%20%28Recoin%29" target="_blank" rel="noopener noreferrer"><span class="zh" lang="zh-CN">地图</span><span class="en">Map</span> ↗</a></span></span></p>
+<p><span class="pl"><span class="pb"><small>Chamrousse 1650 (Recoin)</small> <a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=45.12613,5.87813" target="_blank" rel="noopener noreferrer"><span class="zh" lang="zh-CN">地图</span><span class="en">Map</span> ↗</a> <span class="plink-wrap">· <a class="plink" href="https://www.chamrousse.com/tarifs-ski-alpin.html" target="_blank" rel="noopener noreferrer">chamrousse.com ↗</a></span></span></span></p>
 
 </li>
 
@@ -320,7 +326,7 @@ h1{font-size:var(--heading-2-size)}.daytitle{font-size:var(--heading-3-size)}
 </nav>
 
 </main>
-<footer class="wrap"><span class="zh" lang="zh-CN">分享给朋友看的行程概览，内容照计划原样公开。时刻与安排以出行当天为准。</span><span class="en">A shared overview of the plan, shown as the plan has it. Times and plans may still change.</span><br><span class="zh" lang="zh-CN">部分内容只有中文。</span><span class="en">Some texts are in Chinese only.</span><br><span class="zh" lang="zh-CN">更新于</span><span class="en">Updated</span> 2026-12-16 22:58 UTC</footer>
+<footer class="wrap"><span class="zh" lang="zh-CN">分享给朋友看的行程概览，内容照计划原样公开。时刻与安排以出行当天为准。</span><span class="en">A shared overview of the plan, shown as the plan has it. Times and plans may still change.</span><br><span class="zh" lang="zh-CN">部分内容只有中文。</span><span class="en">Some texts are in Chinese only.</span><br><span class="zh" lang="zh-CN">更新于</span><span class="en">Updated</span> 2026-12-17 02:31 UTC</footer>
 <script>(function () {
   var root = document.documentElement;
   var KEY = "tw-lang";

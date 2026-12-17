@@ -80,6 +80,9 @@ h2{font-size:var(--heading-3-size);font-weight:var(--heading-3-weight);margin:0 
 .key{list-style:none;display:flex;flex-wrap:wrap;gap:var(--step-1) var(--step-4);margin:var(--step-3) 0 0;padding:0;font-size:var(--label-size)}
 .key li{display:inline-flex;align-items:center;gap:var(--step-2)}
 .plate .note{display:block;margin:var(--step-2) 0 0;font-size:var(--label-size);color:var(--ink-2)}
+.unplaced{list-style:none;margin:var(--step-2) 0 0;padding:var(--step-2) 0 0;border-top:1px solid var(--line);display:grid;gap:var(--step-1);font-size:var(--label-size)}
+.unplaced li{display:flex;flex-wrap:wrap;align-items:center;gap:var(--step-1) var(--step-2)}
+.unplaced .up-name{color:var(--ink)}
 .leaflet-marker-icon.pinmark{background:none;border:0;display:grid;place-items:center}
 /* the map library's own controls, set to the scheme's values */
 .plate .leaflet-container{font-family:var(--body-font);font-size:var(--label-size)}
@@ -107,7 +110,9 @@ h2{font-size:var(--heading-3-size);font-weight:var(--heading-3-weight);margin:0 
 .pl .pin{margin-top:var(--step-1)}
 .timeline .pl,.fold .pl{display:block}
 .or{display:block;margin:var(--step-1) 0 var(--step-1) var(--step-7);color:var(--ink-2)}
-.gmap{white-space:nowrap}
+.gmap,.plink,.plink-wrap{white-space:nowrap}
+.note-stop{display:block}
+.note-stop small{display:block;color:var(--ink-2);font-size:var(--label-size)}
 .who{display:inline-block;font-size:var(--label-size);color:var(--ink-2);border:1px solid var(--line);border-radius:var(--r-panel);padding:0 var(--step-2);margin-left:var(--step-1)}
 .legs .seg{display:flex;align-items:center;margin-bottom:var(--step-1)}
 .legs .seg i{display:block;width:12px;border-top:2px solid var(--pin)}
@@ -221,15 +226,16 @@ h1{font-size:var(--heading-2-size)}.daytitle{font-size:var(--heading-3-size)}
 <div class="livemap" hidden></div>
 <ul class="key"><li><span class="pin mini fixed"></span><span class="zh" lang="zh-CN">要准时</span><span class="en">Fixed time</span></li><li><span class="pin mini visit"></span><span class="zh" lang="zh-CN">时间可挪</span><span class="en">Time can shift</span></li><li><span class="pin mini opt"></span><span class="zh" lang="zh-CN">几选一</span><span class="en">One of several</span></li></ul>
 <figcaption class="note"><span class="sketch-note"><span class="zh" lang="zh-CN">位置示意：按经纬度摆放，没有底图；网格每格 2 km。</span><span class="en">Position sketch from coordinates, no base map; grid squares are 2 km.</span></span> <span class="live-note" hidden><span class="zh" lang="zh-CN">地图底图：OpenStreetMap。钉的号同清单。</span><span class="en">Base map: OpenStreetMap. Pin numbers as in the lists.</span></span></figcaption>
+
 </figure>
-<script type="application/json" id="map-day">{"points": [{"label": "1", "shape": "visit", "lat": 45.12613, "lon": 5.87813, "zh": "Chamrousse 雪场", "en": "Chamrousse 雪场", "href": "https://www.google.com/maps/search/?api=1\u0026query=Chamrousse%201650%20%28Recoin%29", "external": true, "shift": 0}, {"label": "2", "shape": "visit", "lat": 45.18475, "lon": 5.75716, "zh": "La Boîte à Skis 租雪具", "en": "La Boîte à Skis 租雪具", "href": "https://www.google.com/maps/search/?api=1\u0026query=La%20Bo%C3%AEte%20%C3%A0%20Skis%20%28Horizon%20Montagne%29%2C%2018%20rue%20Marceau%20Leyssieux%2C%20Saint-Martin-d%27H%C3%A8res", "external": true, "shift": 0}], "path": [[45.12613, 5.87813], [45.18475, 5.75716]], "branches": [], "dashed": false}</script></div>
+<script type="application/json" id="map-day">{"points": [{"label": "1", "shape": "visit", "lat": 45.12613, "lon": 5.87813, "zh": "Chamrousse 雪场", "en": "Chamrousse 雪场", "href": "https://www.google.com/maps/search/?api=1\u0026query=45.12613,5.87813", "external": true, "shift": 0}, {"label": "2", "shape": "visit", "lat": 45.18475, "lon": 5.75716, "zh": "La Boîte à Skis 租雪具", "en": "La Boîte à Skis 租雪具", "href": "https://www.google.com/maps/search/?api=1\u0026query=45.18475,5.75716", "external": true, "shift": 0}], "path": [[45.12613, 5.87813], [45.18475, 5.75716]], "branches": [], "dashed": false}</script></div>
 <div class="listcol">
 
 <section class="blk">
 <h2><span class="zh" lang="zh-CN">要去的地方</span><span class="en">Places to go</span></h2>
 <ul class="glist stops">
-<li class="visit estimated"><span class="t">09:00<i>–16:30</i></span><span class="tx"><span class="pl"><span class="pin visit">1</span><span class="pb"><b><span class="zh" lang="zh-CN">Chamrousse 雪场</span><span class="en" lang="zh-CN">Chamrousse 雪场</span></b><small>Chamrousse 1650 (Recoin)</small> <a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Chamrousse%201650%20%28Recoin%29" target="_blank" rel="noopener noreferrer"><span class="zh" lang="zh-CN">地图</span><span class="en">Map</span> ↗</a></span></span></span></li>
-<li class="visit estimated"><span class="t">17:40<i>–18:20</i></span><span class="tx"><span class="pl"><span class="pin visit">2</span><span class="pb"><b><span class="zh" lang="zh-CN">La Boîte à Skis 租雪具</span><span class="en" lang="zh-CN">La Boîte à Skis 租雪具</span></b><small>La Boîte à Skis (Horizon Montagne), 18 rue Marceau Leyssieux, Saint-Martin-d&#39;Hères</small> <a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Bo%C3%AEte%20%C3%A0%20Skis%20%28Horizon%20Montagne%29%2C%2018%20rue%20Marceau%20Leyssieux%2C%20Saint-Martin-d%27H%C3%A8res" target="_blank" rel="noopener noreferrer"><span class="zh" lang="zh-CN">地图</span><span class="en">Map</span> ↗</a></span></span></span></li>
+<li class="visit estimated"><span class="t">09:00<i>–16:30</i></span><span class="tx"><span class="pl"><span class="pin visit">1</span><span class="pb"><b><span class="zh" lang="zh-CN">Chamrousse 雪场</span><span class="en" lang="zh-CN">Chamrousse 雪场</span></b><small>Chamrousse 1650 (Recoin)</small> <a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=45.12613,5.87813" target="_blank" rel="noopener noreferrer"><span class="zh" lang="zh-CN">地图</span><span class="en">Map</span> ↗</a> <span class="plink-wrap">· <a class="plink" href="https://www.chamrousse.com/tarifs-ski-alpin.html" target="_blank" rel="noopener noreferrer">chamrousse.com ↗</a></span></span></span></span></li>
+<li class="visit estimated"><span class="t">17:40<i>–18:20</i></span><span class="tx"><span class="pl"><span class="pin visit">2</span><span class="pb"><b><span class="zh" lang="zh-CN">La Boîte à Skis 租雪具</span><span class="en" lang="zh-CN">La Boîte à Skis 租雪具</span></b><small>La Boîte à Skis (Horizon Montagne), 18 rue Marceau Leyssieux, Saint-Martin-d&#39;Hères</small> <a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=45.18475,5.75716" target="_blank" rel="noopener noreferrer"><span class="zh" lang="zh-CN">地图</span><span class="en">Map</span> ↗</a> <span class="plink-wrap">· <a class="plink" href="https://www.laboiteaskis.fr/content/6-contact" target="_blank" rel="noopener noreferrer">laboiteaskis.fr ↗</a></span></span></span></span></li>
 
 </ul>
 </section>
@@ -280,7 +286,7 @@ h1{font-size:var(--heading-2-size)}.daytitle{font-size:var(--heading-3-size)}
 <p><span class="zh" lang="zh-CN">最后一天滑雪</span><span class="en" lang="zh-CN">最后一天滑雪</span></p>
 
 
-<p><span class="pl"><span class="pb"><small>Chamrousse 1650 (Recoin)</small> <a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=Chamrousse%201650%20%28Recoin%29" target="_blank" rel="noopener noreferrer"><span class="zh" lang="zh-CN">地图</span><span class="en">Map</span> ↗</a></span></span></p>
+<p><span class="pl"><span class="pb"><small>Chamrousse 1650 (Recoin)</small> <a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=45.12613,5.87813" target="_blank" rel="noopener noreferrer"><span class="zh" lang="zh-CN">地图</span><span class="en">Map</span> ↗</a> <span class="plink-wrap">· <a class="plink" href="https://www.chamrousse.com/tarifs-ski-alpin.html" target="_blank" rel="noopener noreferrer">chamrousse.com ↗</a></span></span></span></p>
 
 </li>
 
@@ -300,7 +306,7 @@ h1{font-size:var(--heading-2-size)}.daytitle{font-size:var(--heading-3-size)}
 <p><span class="zh" lang="zh-CN">还雪具</span><span class="en" lang="zh-CN">还雪具</span></p>
 
 
-<p><span class="pl"><span class="pb"><small>La Boîte à Skis (Horizon Montagne), 18 rue Marceau Leyssieux, Saint-Martin-d&#39;Hères</small> <a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Bo%C3%AEte%20%C3%A0%20Skis%20%28Horizon%20Montagne%29%2C%2018%20rue%20Marceau%20Leyssieux%2C%20Saint-Martin-d%27H%C3%A8res" target="_blank" rel="noopener noreferrer"><span class="zh" lang="zh-CN">地图</span><span class="en">Map</span> ↗</a></span></span></p>
+<p><span class="pl"><span class="pb"><small>La Boîte à Skis (Horizon Montagne), 18 rue Marceau Leyssieux, Saint-Martin-d&#39;Hères</small> <a class="gmap" href="https://www.google.com/maps/search/?api=1&amp;query=45.18475,5.75716" target="_blank" rel="noopener noreferrer"><span class="zh" lang="zh-CN">地图</span><span class="en">Map</span> ↗</a> <span class="plink-wrap">· <a class="plink" href="https://www.laboiteaskis.fr/content/6-contact" target="_blank" rel="noopener noreferrer">laboiteaskis.fr ↗</a></span></span></span></p>
 
 </li>
 
@@ -320,7 +326,7 @@ h1{font-size:var(--heading-2-size)}.daytitle{font-size:var(--heading-3-size)}
 </nav>
 
 </main>
-<footer class="wrap"><span class="zh" lang="zh-CN">分享给朋友看的行程概览，内容照计划原样公开。时刻与安排以出行当天为准。</span><span class="en">A shared overview of the plan, shown as the plan has it. Times and plans may still change.</span><br><span class="zh" lang="zh-CN">部分内容只有中文。</span><span class="en">Some texts are in Chinese only.</span><br><span class="zh" lang="zh-CN">更新于</span><span class="en">Updated</span> 2026-12-16 22:58 UTC</footer>
+<footer class="wrap"><span class="zh" lang="zh-CN">分享给朋友看的行程概览，内容照计划原样公开。时刻与安排以出行当天为准。</span><span class="en">A shared overview of the plan, shown as the plan has it. Times and plans may still change.</span><br><span class="zh" lang="zh-CN">部分内容只有中文。</span><span class="en">Some texts are in Chinese only.</span><br><span class="zh" lang="zh-CN">更新于</span><span class="en">Updated</span> 2026-12-17 02:31 UTC</footer>
 <script>(function () {
   var root = document.documentElement;
   var KEY = "tw-lang";

@@ -80,6 +80,9 @@ h2{font-size:var(--heading-3-size);font-weight:var(--heading-3-weight);margin:0 
 .key{list-style:none;display:flex;flex-wrap:wrap;gap:var(--step-1) var(--step-4);margin:var(--step-3) 0 0;padding:0;font-size:var(--label-size)}
 .key li{display:inline-flex;align-items:center;gap:var(--step-2)}
 .plate .note{display:block;margin:var(--step-2) 0 0;font-size:var(--label-size);color:var(--ink-2)}
+.unplaced{list-style:none;margin:var(--step-2) 0 0;padding:var(--step-2) 0 0;border-top:1px solid var(--line);display:grid;gap:var(--step-1);font-size:var(--label-size)}
+.unplaced li{display:flex;flex-wrap:wrap;align-items:center;gap:var(--step-1) var(--step-2)}
+.unplaced .up-name{color:var(--ink)}
 .leaflet-marker-icon.pinmark{background:none;border:0;display:grid;place-items:center}
 /* the map library's own controls, set to the scheme's values */
 .plate .leaflet-container{font-family:var(--body-font);font-size:var(--label-size)}
@@ -107,7 +110,9 @@ h2{font-size:var(--heading-3-size);font-weight:var(--heading-3-weight);margin:0 
 .pl .pin{margin-top:var(--step-1)}
 .timeline .pl,.fold .pl{display:block}
 .or{display:block;margin:var(--step-1) 0 var(--step-1) var(--step-7);color:var(--ink-2)}
-.gmap{white-space:nowrap}
+.gmap,.plink,.plink-wrap{white-space:nowrap}
+.note-stop{display:block}
+.note-stop small{display:block;color:var(--ink-2);font-size:var(--label-size)}
 .who{display:inline-block;font-size:var(--label-size);color:var(--ink-2);border:1px solid var(--line);border-radius:var(--r-panel);padding:0 var(--step-2);margin-left:var(--step-1)}
 .legs .seg{display:flex;align-items:center;margin-bottom:var(--step-1)}
 .legs .seg i{display:block;width:12px;border-top:2px solid var(--pin)}
@@ -249,6 +254,9 @@ h1{font-size:var(--heading-2-size)}.daytitle{font-size:var(--heading-3-size)}
 <div class="livemap" hidden></div>
 
 <figcaption class="note"><span class="sketch-note"><span class="zh" lang="zh-CN">位置示意：按经纬度摆放，没有底图；网格每格 5 km。</span><span class="en">Position sketch from coordinates, no base map; grid squares are 5 km.</span></span> <span class="zh" lang="zh-CN">1 处没有坐标，没画在图上。</span><span class="en">1 place has no coordinates and is not drawn.</span> <span class="live-note" hidden><span class="zh" lang="zh-CN">地图底图：OpenStreetMap。钉的号同清单。</span><span class="en">Base map: OpenStreetMap. Pin numbers as in the lists.</span></span></figcaption>
+<ul class="unplaced">
+<li><span class="pin mini visit">8</span><span class="up-name"><span class="zh" lang="zh-CN">Bergamo</span><span class="en">Bergamo</span></span><a href="2026-12-29.html" data-lang-link><span class="zh" lang="zh-CN">看那天</span><span class="en">Open day</span> →</a></li>
+</ul>
 </figure>
 <script type="application/json" id="map-all">{"points": [{"label": "1", "shape": "visit", "lat": 45.18727, "lon": 5.7394675, "zh": "Grenoble", "en": "Grenoble", "href": "2026-12-16.html", "external": false, "shift": 0}, {"label": "2", "shape": "visit", "lat": 45.1912, "lon": 5.7148, "zh": "Chartreuse", "en": "Chartreuse", "href": "2026-12-17.html", "external": false, "shift": 0}, {"label": "3", "shape": "visit", "lat": 45.135065, "lon": 5.853065, "zh": "Chamrousse", "en": "Chamrousse", "href": "2026-12-18.html", "external": false, "shift": 0}, {"label": "4", "shape": "visit", "lat": 45.17226, "lon": 5.742235, "zh": "Grenoble", "en": "Grenoble", "href": "2026-12-19.html", "external": false, "shift": 0}, {"label": "5", "shape": "visit", "lat": 45.01379, "lon": 6.12466, "zh": "Les Deux Alpes", "en": "Les Deux Alpes", "href": "2026-12-20.html", "external": false, "shift": 0}, {"label": "6", "shape": "visit", "lat": 45.184925, "lon": 5.756505, "zh": "Grenoble", "en": "Grenoble", "href": "2026-12-21.html", "external": false, "shift": 0}, {"label": "7", "shape": "visit", "lat": 45.133457500000006, "lon": 5.86300875, "zh": "Chamrousse", "en": "Chamrousse", "href": "2026-12-22.html", "external": false, "shift": 0}], "path": [[45.18727, 5.7394675], [45.1912, 5.7148], [45.135065, 5.853065], [45.17226, 5.742235], [45.01379, 6.12466], [45.184925, 5.756505], [45.133457500000006, 5.86300875]], "branches": [], "dashed": true}</script>
 <p class="muted small"><span class="zh" lang="zh-CN">钉上的号是路线的次序；虚线只表示先后，不是真实路线。点一下钉打开那天。</span><span class="en">The numbers on the pins are the order of the route; the dashed line shows only the order, not the real route. Tap a pin to open its day.</span></p>
@@ -264,7 +272,7 @@ h1{font-size:var(--heading-2-size)}.daytitle{font-size:var(--heading-3-size)}
 
 <li><a href="2026-12-17.html" data-lang-link><span class="dd"><b><span class="zh" lang="zh-CN">第 2 天 · 周四</span><span class="en">Day 2 · Thu</span></b><span class="zh" lang="zh-CN">12月17日</span><span class="en">17 Dec</span></span><span class="dt"><span class="zh" lang="zh-CN">准备周五滑雪（打电话订车、网上买雪票和订板），下午 Le Labo 抱石</span><span class="en" lang="zh-CN">准备周五滑雪（打电话订车、网上买雪票和订板），下午 Le Labo 抱石</span></span></a></li>
 
-<li><a href="2026-12-18.html" data-lang-link><span class="dd"><b><span class="zh" lang="zh-CN">第 3 天 · 周五</span><span class="en">Day 3 · Fri</span></b><span class="zh" lang="zh-CN">12月18日</span><span class="en">18 Dec</span></span><span class="dt"><span class="zh" lang="zh-CN">单板第一次：Chamrousse（U-Glisse 16€，站内租板）</span><span class="en" lang="zh-CN">单板第一次：Chamrousse（U-Glisse 16€，站内租板）</span></span></a></li>
+<li><a href="2026-12-18.html" data-lang-link><span class="dd"><b><span class="zh" lang="zh-CN">第 3 天 · 周五</span><span class="en">Day 3 · Fri</span></b><span class="zh" lang="zh-CN">12月18日</span><span class="en">18 Dec</span></span><span class="dt"><span class="zh" lang="zh-CN">周五待定：推荐不滑；想试单板见下</span><span class="en" lang="zh-CN">周五待定：推荐不滑；想试单板见下</span></span></a></li>
 
 <li><a href="2026-12-19.html" data-lang-link><span class="dd"><b><span class="zh" lang="zh-CN">第 4 天 · 周六</span><span class="en">Day 4 · Sat</span></b><span class="zh" lang="zh-CN">12月19日</span><span class="en">19 Dec</span></span><span class="dt"><span class="zh" lang="zh-CN">上午游泳，下午取双板</span><span class="en" lang="zh-CN">上午游泳，下午取双板</span></span></a></li>
 
@@ -292,7 +300,7 @@ h1{font-size:var(--heading-2-size)}.daytitle{font-size:var(--heading-3-size)}
 </section>
 
 </main>
-<footer class="wrap"><span class="zh" lang="zh-CN">分享给朋友看的行程概览，内容照计划原样公开。时刻与安排以出行当天为准。</span><span class="en">A shared overview of the plan, shown as the plan has it. Times and plans may still change.</span><br><span class="zh" lang="zh-CN">部分内容只有中文。</span><span class="en">Some texts are in Chinese only.</span><br><span class="zh" lang="zh-CN">更新于</span><span class="en">Updated</span> 2026-12-16 22:58 UTC</footer>
+<footer class="wrap"><span class="zh" lang="zh-CN">分享给朋友看的行程概览，内容照计划原样公开。时刻与安排以出行当天为准。</span><span class="en">A shared overview of the plan, shown as the plan has it. Times and plans may still change.</span><br><span class="zh" lang="zh-CN">部分内容只有中文。</span><span class="en">Some texts are in Chinese only.</span><br><span class="zh" lang="zh-CN">更新于</span><span class="en">Updated</span> 2026-12-17 02:31 UTC</footer>
 <script>(function () {
   var root = document.documentElement;
   var KEY = "tw-lang";
