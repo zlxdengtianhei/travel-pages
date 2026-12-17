@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>格勒诺布尔滑雪花费与计算器（12/18—12/28）</title>
+<style>
+:root{--ink:#1d2329;--mute:#5b6670;--line:#dfe3e7;--bg:#f6f7f8;--card:#fff;--acc:#1f6feb;--ok:#1a7f37;--warn:#9a6700}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0 4px}
+h2{font-size:19px;margin:28px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:16px 0 6px}
+p{margin:6px 0}
+.mute{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.big{font-size:28px;font-weight:700}
+.tag{display:inline-block;font-size:12px;padding:1px 6px;border-radius:4px;background:#eef2f6;color:var(--mute);margin-left:4px}
+.tag.warn{background:#fff4d6;color:var(--warn)}
+.tag.ok{background:#e6f4ea;color:var(--ok)}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f0f2f4;font-weight:600}
+td.n{text-align:right;white-space:nowrap}
+.opt{border-left:4px solid var(--acc)}
+nav a{margin-right:10px;font-size:14px}
+select,input[type=checkbox]{font-size:15px}
+select{padding:4px;border-radius:6px;border:1px solid #c5ccd3;background:#fff;max-width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
+.day{display:grid;grid-template-columns:110px 1fr;gap:6px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.preset button{font-size:14px;padding:6px 10px;margin:4px 6px 4px 0;border-radius:6px;border:1px solid var(--acc);background:#fff;color:var(--acc)}
+.preset button.on{background:var(--acc);color:#fff}
+#out li{margin:2px 0}
+.hint{color:var(--warn);font-size:14px}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<h1>格勒诺布尔滑雪：花费、票种与计算器</h1>
+<p class="mute">只算你一个人，单位欧元。价格核于 2026-12-16 至 12-17（CET），出处在每节末尾。标<span class="tag warn">没核</span>的是计划里存的或推算的。主行程页：<a href="../grenoble-ag/">grenoble-ag</a></p>
+<nav><a href="#rec">推荐</a><a href="#fri">周五</a><a href="#calc">计算器</a><a href="#ch">Chamrousse 票价</a><a href="#a2">2A 票价</a><a href="#trans">交通</a><a href="#rent">租雪具</a><a href="#ug">U-Glisse 卡</a></nav>
+
+<section id="rec">
+<h2>推荐：不办卡，周五不滑，全程双板，约 196€</h2>
+<div class="card opt">
+<ul>
+<li><b>周五 12/18：</b>不滑，0€。</li>
+<li><b>雪具：</b>城里租新手双板加鞋，一次租 7 天（12/20—12/26），<b>79€</b>。周六 12/19 15:00 以后取，12/27 13:00 前还。周日和下周用同一套，中间 12/21 不滑也不另算钱。</li>
+<li><b>周日 12/20，2A 学双板：</b>朋友拼车来回 22 + 山脚免费传送带 0 = <b>22€</b>。可以上新手拖牵了，再买新手区票（Premières Glisses）26€。</li>
+<li><b>下周 12/22—12/26，Chamrousse 初学区 5 天：</b>每天初学区 18 + N93 约 1 = 19，5 天 <b>95€</b>。</li>
+<li><b>合计约 196€。</b>想试单板：周五去 2A 免费区多花 37€；下周整周改单板，合计约 232€（周日双板单租 15，下周单板 5 天 100）。</li>
+</ul>
+<p class="mute">为什么不办卡：你完全不会滑，周日在 2A 用免费区和新手区票就够，有卡也省不了钱；下周 Chamrousse 是第 52 周，U-Glisse 价不能用。只有你确定这周要去 2A 滑一整天全山时，卡才回本（2A 学生全山 54€，有卡 26.50€）。</p>
+</div>
+</section>
+
+<section id="fri">
+<h2>周五 12/18：没有卡时，各种滑法的花费</h2>
+<p class="mute">周五你想滑单板。N93 冬季班 12/19 才开始，去 Chamrousse 只能坐 Flexo 57（要订座，不收雪板），所以只能在雪场租板。去 2A 可以在城里租板带上车。</p>
+<table>
+<tr><th>滑法</th><th>花费明细</th><th class="n">合计</th></tr>
+<tr><td>不滑</td><td>—</td><td class="n">0</td></tr>
+<tr><td>2A，只用山脚免费传送带</td><td>BlaBlaCar 去程 11 + 回程大巴 2 个区 6 + 城里租单板加鞋 20</td><td class="n">37</td></tr>
+<tr><td>2A，加新手区 4 小时（Premières Glisses）</td><td>37 + 26</td><td class="n">63</td></tr>
+<tr><td>2A，Petit Domaine 一天</td><td>37 + 36</td><td class="n">73</td></tr>
+<tr><td>2A，学生全山一天</td><td>37 + 54（12/18 的价，19—25 岁要带学生证）</td><td class="n">91</td></tr>
+<tr><td>Chamrousse，初学区一天（Mini-domaine）</td><td>雪场租单板加鞋 28 + 初学区 18 + Flexo 来回 0—2</td><td class="n">46—48</td></tr>
+<tr><td>Chamrousse，4 小时全山</td><td>28 + 29（网上）或 32（窗口）+ 0—2</td><td class="n">57—62</td></tr>
+<tr><td>Chamrousse，全山一天</td><td>28 + 32.50（网上）或 36（窗口）+ 0—2</td><td class="n">60.50—66</td></tr>
+<tr><td>（对照）Chamrousse 全山，有自己的 U-Glisse 卡</td><td>28 + 16 + 0—2，另加卡费 25</td><td class="n">44—46 +25</td></tr>
+</table>
+<p class="mute">回程大巴：T73 17:03 Les 2 Alpes → Bourg-d'Oisans，换 T75 17:50 → 格勒汽车站 19:19，2 个区（C 区＋A 区）6€。Flexo：车上付 1€ 现金，或出示有效的 M réso 车票或月票<span class="tag warn">你的月票能不能直接上 Flexo 没核</span>。</p>
+</section>
+
+<section id="calc">
+<h2>计算器</h2>
+<div class="card">
+<div class="preset" id="presets">
+<button data-p="rec">推荐·最省</button>
+<button data-p="fri">加周五 2A 试单板</button>
+<button data-p="sb">下周改单板</button>
+<button data-p="a2card">学会后去 2A 全山一天（办卡）</button>
+<button data-p="a2nocard">同上，不办卡</button>
+</div>
+<div class="row">
+<label><input type="checkbox" id="card"> 办自己的 U-Glisse 卡（+25）</label>
+<label><input type="checkbox" id="jeune" checked> 2001—2008 年出生、带学生证</label>
+<label><input type="checkbox" id="helmet"> 租头盔</label>
+</div>
+<div class="row">
+<label>Chamrousse 全山票：<select id="chbuy"><option value="online">网上价</option><option value="window">窗口价</option></select></label>
+<label>下周雪具：<select id="board"><option value="ski">双板</option><option value="sb">单板</option></select></label>
+</div>
+<div class="row">
+<label>周日去 2A：<select id="sunT">
+<option value="22">朋友拼车来回 22</option>
+<option value="17">BlaBlaCar 去 11 + 回程大巴 6 = 17</option>
+<option value="26">Transaltitude 当天往返（网上）26</option>
+</select></label>
+<label>下周去 2A：<select id="a2t">
+<option value="17">BlaBlaCar 去 11 + 回程大巴 6 = 17</option>
+<option value="22">朋友拼车来回 22</option>
+<option value="26">Transaltitude 当天往返（网上）26</option>
+</select></label>
+</div>
+<div id="days"></div>
+</div>
+<div class="card opt">
+<div>合计 <span class="big" id="total">0</span> €</div>
+<ul id="out"></ul>
+<p class="hint" id="hints"></p>
+</div>
+<p class="mute">算法：Chamrousse 每天车费按 N93 订座 0.50 × 2 = 1 算<span class="tag warn">计划里存的，没重核</span>，周五按 Flexo 1€ × 2 算。周五去 2A 按 BlaBlaCar 11 + 回程大巴 6 = 17 算。雪具按“从第一天租到最后一天、中间不还”算：1—5 天每天 15（双板）或 20（单板），6、7 天同价 79 或 120，第 8 天起每天再加 15 或 20。周日固定双板；下周选双板时，周日和下周算同一次租。周五单板单独租：去 2A 在城里租（20），去 Chamrousse 在雪场租（28）。</p>
+</section>
+
+<section id="ch">
+<h2>Chamrousse 雪票</h2>
+<table>
+<tr><th>票种</th><th>能坐什么</th><th class="n">Jeune / 成人</th></tr>
+<tr><td>初学区一天（Mini-domaine）</td><td>只含 Bachat-Bouloud 缆椅，和 Aiguille、Croisette、Lauze、Totem 四条拖牵</td><td class="n">18 / 19</td></tr>
+<tr><td>全山 4 小时（连续）</td><td>全山</td><td class="n">网上 29 / 36.50<br>窗口 32 / 40.50</td></tr>
+<tr><td>全山一天（不限时）</td><td>全山，9:00—17:00（12/19 起）</td><td class="n">网上 32.50 / 41<br>窗口 36 / 45.50</td></tr>
+<tr><td>傍晚票（15:30 到关门）</td><td>全山</td><td class="n">20 / 25</td></tr>
+<tr><td>连续多天</td><td>全山；2 天 72、5 天 170、6 天 196.50、7 天 212.50（Jeune）</td><td class="n">见左</td></tr>
+<tr><td>U-Glisse 4 小时 / 一天</td><td>全山；只限周一到周五，且不含第 52、53、8 周</td><td class="n">12 / 16</td></tr>
+</table>
+<ul class="mute">
+<li>Jeune 价：2009—2014 年出生的人，以及 2001—2008 年出生、带学生证（有有效期、生日、照片，或在读证明加身份证件）的学生。</li>
+<li>U-Glisse 价只在周五 12/18 能用。下周（第 52 周）和 12/28 那周（第 53 周）都不能用，周末也不能用。</li>
+<li>Chamrousse 站上没有免费传送带（官方 FAQ）。</li>
+<li>初学区在 Villages du Bachat（1700）：坐 N93 到 Roche Béranger（1750），换站内免费 2 号班车；N93 有些班次直接到 Bachat。</li>
+<li>“网上价”那张表能不能用在假期，我没核到<span class="tag warn">没核</span>。</li>
+</ul>
+<p class="mute">出处：<a href="https://www.chamrousse.com/tarifs-ski-alpin.html">chamrousse.com 价目</a>、<a href="https://www.chamrousse.com/medias/documents/RM/Hiver_20262027/E2627_Grille_Alpin_Light.pdf">2026-27 价目 PDF</a>、<a href="https://www.chamrousse.com/navette-station-gratuite-hiver.html">站内免费班车</a>、<a href="https://u-glisse.com/skipass/">u-glisse.com</a></p>
+</section>
+
+<section id="a2">
+<h2>Les 2 Alpes（2A）雪票</h2>
+<table>
+<tr><th>票种</th><th>能坐什么</th><th class="n">价格</th></tr>
+<tr><td>山脚免费传送带</td><td>Coolidge、Vikings、Bosquets 等新手区的传送带，不用票（12-16 开着）</td><td class="n">0</td></tr>
+<tr><td>新手区 4 小时（Premières Glisses）</td><td>山脚的新手拖牵，5—71 岁同价</td><td class="n">26</td></tr>
+<tr><td>Petit Domaine 一天</td><td>山脚加 Vallée Blanche 片区（绿道、蓝道、一条红道）</td><td class="n">36</td></tr>
+<tr><td>全山一天，学生（19—25 岁）</td><td>全山；要带学生证明</td><td class="n">54</td></tr>
+<tr><td>全山一天，成人</td><td>全山</td><td class="n">58</td></tr>
+<tr><td>全山半天（成人；学生没有半天价）</td><td>上午到 12:30 / 下午 12:00 起</td><td class="n">48.50 / 49.50</td></tr>
+<tr><td>Liberté 一天（学生）</td><td>全山，整个雪季任选一天</td><td class="n">63.50</td></tr>
+<tr><td>U-Glisse（25 岁以下）</td><td>全山；到 12/20 每天 26.50；12/21 起平日 26.50、周六周日 32.50</td><td class="n">26.50 / 32.50</td></tr>
+<tr><td>U-Glisse（26—30 岁）</td><td>全山，哪天都一样</td><td class="n">50.50</td></tr>
+</table>
+<ul class="mute">
+<li>上面的全山价是 12/5—12/18 时段的；12/19 起的价我没读到<span class="tag warn">没核</span>，计算器里先按 54 算。</li>
+<li>2A 越往上坡越缓：最缓的绿道在 2600 米、3200 米一带，要全山票才上得去；从山上滑回镇上的道反而难。</li>
+<li>U-Glisse 票只能网上买，买后约 10 分钟才能刷闸。</li>
+</ul>
+<p class="mute">出处：<a href="https://www.skipass-2alpes.com/fr/tarifs">skipass-2alpes.com 价目</a>、<a href="https://www.les2alpes.com/hiver/les-2-alpes-blog/ou-skier-aux-2-alpes-selon-son-niveau-de-ski/niveau-1-ma-toute-premiere-fois-au-ski">官网新手页（免费传送带）</a>、<a href="https://www.skipass.com/neige/les-deux-alpes.html">skipass.com 12-16 开放情况</a>、<a href="https://u-glisse.com/skipass/">u-glisse.com</a></p>
+</section>
+
+<section id="trans">
+<h2>交通</h2>
+<h3>去 Chamrousse</h3>
+<ul>
+<li><b>N93（12/19 起冬季班）：</b>你的 M réso 月票能坐，订座每趟 0.50，能带雪具<span class="tag warn">计划里存的，没重核；要确认 30 天月票到 12/28 还有效</span>。到 Recoin（1650）、Roche Béranger（1750），有些班次到 Bachat。</li>
+<li><b>Flexo 57（只限周一到周五）：</b>Uriage Gare ↔ Chamrousse，要订座，车上 1€ 现金，不收雪板。</li>
+<li><b>站内免费班车：</b>1 号 Recoin ↔ Roche Béranger；2 号 Roche Béranger → Villages du Bachat → Roche Béranger。</li>
+<li>12/25 圣诞节当天 N93 和缆车的班次没核<span class="tag warn">没核</span>。</li>
+</ul>
+<h3>去 2A</h3>
+<ul>
+<li><b>BlaBlaCar：</b>你找到的去程 11€；先问司机能不能放雪板。</li>
+<li><b>朋友拼车来回：</b>22€<span class="tag warn">计划里存的</span>。</li>
+<li><b>Cars Région 回程：</b>T73 17:03 → Bourg-d'Oisans 换 T75 17:50 → 格勒汽车站 19:19；2 个区（C 区＋A 区）6€，上车刷卡。</li>
+<li><b>Transaltitude（格勒汽车站出发）：</b>当天往返网上 26、门店 27.50；26 岁以下往返网上 36、单程 20；全价单程网上 23.50、车上 30。12/18 及以前平日早上没有去 2A 的班次；下周平日的班次没核<span class="tag warn">没核</span>。</li>
+</ul>
+<p class="mute">出处：<a href="https://www.chamrousse.com/bus-hiver.html">Chamrousse 冬季巴士</a>、<a href="https://www.transaltitude.fr/fr/skiligne/les-2-alpes">Transaltitude 2A</a>、Cars Région Isère 分区名单与票价（之前核过）</p>
+</section>
+
+<section id="rent">
+<h2>租雪具（城里 La Boîte à Skis，网上价）</h2>
+<table>
+<tr><th>套餐（连续租）</th><th class="n">1 天</th><th class="n">2—5 天</th><th class="n">6 或 7 天</th><th class="n">8 天</th></tr>
+<tr><td>新手双板 SKIS VERT ＋ 鞋</td><td class="n">15</td><td class="n">每天 15（5 天 75）</td><td class="n">79</td><td class="n">94</td></tr>
+<tr><td>新手双板，不要鞋</td><td class="n">11</td><td class="n">—</td><td class="n">69</td><td class="n">—</td></tr>
+<tr><td>单板 SNOWBOARD ADULTE ＋ 鞋</td><td class="n">20</td><td class="n">每天 20（5 天 100）</td><td class="n">120</td><td class="n">140</td></tr>
+<tr><td>单板，不要鞋</td><td class="n">16</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td>头盔</td><td class="n">5</td><td class="n">—</td><td class="n">29</td><td class="n">—</td></tr>
+</table>
+<ul class="mute">
+<li>前一天 15:00 以后能取；最后一天的第二天 13:00 前还。你 12/29 早上走，所以一周的要 12/28 晚上还。</li>
+<li>Chamrousse 雪场 Sport 2000 Recoin：单板加鞋一天 28（网上价）。</li>
+<li>6 天和 7 天同价（“6 天送第 7 天”）。所以周日到下周五（12/20—12/26）一次租 7 天，比周日单租加下周租 5 天便宜。</li>
+</ul>
+<p class="mute">出处：<a href="https://location-ski.skilouresa.com/laboiteaskis-grenoble/">La Boîte à Skis 网上预订</a>（12-17 01:15 读）</p>
+</section>
+
+<section id="ug">
+<h2>U-Glisse 卡</h2>
+<ul>
+<li><b>KTH 的学生能办：</b>UGA 以外学校的学生在 Billetweb 上买，限 30 岁以下的学生，中学生不行。卡 25€，免费课只给 UGA 学生。</li>
+<li><b>取卡只剩 12/17、12/18 两天：</b>CSU（430 rue de la Passerelle, Saint-Martin-d'Hères），周四、周五 12:00—14:00、16:00—18:00。12/19 到 1/3 关门，也不寄卡。</li>
+<li><b>要带：</b>e-ticket，学生证（或在读证明加身份证件），一张打印的证件照（最大 3×3 厘米）。KTH 的在读证明收不收，没核到<span class="tag warn">没核</span>。</li>
+<li><b>卡记名，不能借：</b>官网写着缆车口会随机查，冒用的话卡被永久收走。</li>
+<li><b>什么时候回本：</b>在 2A 滑一整天全山（54 → 26.50，省 27.50）；或周五在 Chamrousse 滑全山（36 → 16）。完全新手只用新手区时基本不省钱。</li>
+</ul>
+<p class="mute">出处：<a href="https://u-glisse.com/faq/">u-glisse.com FAQ</a>、<a href="https://u-glisse.com/carte-uglisse/">取卡说明</a>、<a href="https://www.billetweb.fr/carte-u-glisse-pour-etudiants-sans-compte-suaps-uga">Billetweb</a></p>
+</section>
+<p class="mute">本页由 Claude 按官网价目整理，12-17 更新。</p>
+</main>
+<script>
+const DAYS=[
+ {d:'2026-12-18',l:'12/18 周五',wk:51,wd:true,fri:true},
+ {d:'2026-12-20',l:'12/20 周日',wk:51,wd:false,sun:true},
+ {d:'2026-12-22',l:'12/22 周二',wk:52,wd:true},
+ {d:'2026-12-23',l:'12/23 周三',wk:52,wd:true},
+ {d:'2026-12-24',l:'12/24 周四',wk:52,wd:true},
+ {d:'2026-12-25',l:'12/25 周五',wk:52,wd:true},
+ {d:'2026-12-26',l:'12/26 周六',wk:52,wd:false},
+ {d:'2026-12-27',l:'12/27 周日',wk:52,wd:false},
+ {d:'2026-12-28',l:'12/28 周一',wk:53,wd:true}
+];
+const OPTS=[['none','不滑'],['ch_mini','Chamrousse 初学区'],['ch_4h','Chamrousse 全山 4 小时'],['ch_full','Chamrousse 全山一天'],['a2_free','2A 免费传送带'],['a2_pg','2A 新手区 4 小时'],['a2_pd','2A Petit Domaine'],['a2_full','2A 全山一天']];
+const $=id=>document.getElementById(id);
+const daysBox=$('days');
+DAYS.forEach((x,i)=>{const r=document.createElement('div');r.className='day';r.innerHTML='<div>'+x.l+(x.fri?' <span class="tag">单板</span>':x.sun?' <span class="tag">双板</span>':'')+'</div><select id="d'+i+'">'+OPTS.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select>';daysBox.appendChild(r);});
+function lift(o,x,s){const J=s.jeune;let v=0,n='';
+ const ugCh=s.card&&x.wd&&x.wk!==52&&x.wk!==53;
+ if(o==='ch_mini'){v=J?18:19;n='初学区'}
+ else if(o==='ch_4h'){if(ugCh){v=12;n='U-Glisse 4 小时'}else{v=s.chbuy==='online'?(J?29:36.5):(J?32:40.5);n='全山 4 小时'}}
+ else if(o==='ch_full'){if(ugCh){v=16;n='U-Glisse 一天'}else{v=s.chbuy==='online'?(J?32.5:41):(J?36:45.5);n='全山一天'}}
+ else if(o==='a2_free'){v=0;n='免费传送带'}
+ else if(o==='a2_pg'){v=26;n='新手区 4 小时'}
+ else if(o==='a2_pd'){v=36;n='Petit Domaine'}
+ else if(o==='a2_full'){if(s.card){v=(x.d<='2026-12-20'||x.wd)?26.5:32.5;n='U-Glisse 全山'}else{v=J?54:58;n=J?'学生全山':'成人全山'}}
+ return [v,n];}
+function trans(o,x,s){if(o==='none')return[0,''];if(o.startsWith('ch'))return x.fri?[2,'Flexo 来回']:[1,'N93 订座'];if(x.fri)return[17,'拼车去＋大巴回'];const t=x.sun?+s.sunT:+s.a2t;return[t,t===17?'拼车去＋大巴回':t===22?'朋友拼车来回':'Transaltitude 往返'];}
+function rentPrice(n,day,pack){if(n<=0)return 0;if(n<=5)return day*n;if(n<=7)return pack;return pack+day*(n-7);}
+function dayNo(d){return Math.round(new Date(d+'T12:00:00Z').getTime()/86400000);}
+function calc(){const s={card:$('card').checked,jeune:$('jeune').checked,helmet:$('helmet').checked,chbuy:$('chbuy').value,board:$('board').value,a2t:$('a2t').value,sunT:$('sunT').value};
+ let L=0,T=0,Rn=0,lines=[],hints=[];const sel=DAYS.map((x,i)=>$('d'+i).value);
+ DAYS.forEach((x,i)=>{const o=sel[i];if(o==='none')return;const [lv,ln]=lift(o,x,s);const [tv,tn]=trans(o,x,s);L+=lv;T+=tv;let rv=0,rn='';
+  if(x.fri){if(o.startsWith('ch')){rv=28;rn='雪场租单板'}else{rv=20;rn='城里租单板'}if(s.helmet){rv+=5}}
+  Rn+=rv;lines.push('<li>'+x.l+'：'+ln+' '+lv+' + '+tn+' '+tv+(rv?' + '+rn+' '+rv:'')+' = <b>'+(lv+tv+rv)+'</b></li>');
+  if(s.card&&o==='ch_mini'&&x.fri)hints.push(x.l+'：有卡时 U-Glisse 全山一天 16，比初学区 18 还便宜。');
+  if(!s.card&&o==='a2_full')hints.push(x.l+'：不办卡全山要 '+lv+'；办卡要 26.50 或 32.50，另加卡费 25。');
+  if(x.wk>=52&&s.card&&(o==='ch_full'||o==='ch_4h'))hints.push(x.l+'：第 '+x.wk+' 周 Chamrousse 不能用 U-Glisse 价。');
+ });
+ const ski=[],sb=[];DAYS.forEach((x,i)=>{if(x.fri||sel[i]==='none')return;if(x.sun||s.board==='ski')ski.push(x.d);else sb.push(x.d);});
+ let wr=0;[[ski,'双板',15,79],[sb,'单板',20,120]].forEach(([ds,nm,day,pack])=>{if(!ds.length)return;const n=dayNo(ds[ds.length-1])-dayNo(ds[0])+1;const p=rentPrice(n,day,pack);const h=s.helmet?(n<=5?5*n:(n<=7?29:29+5*(n-7))):0;wr+=p+h;
+  lines.push('<li>租'+nm+'：'+ds[0].slice(5).replace('-','/')+' 到 '+ds[ds.length-1].slice(5).replace('-','/')+'，连续 '+n+' 天 '+p+(h?' + 头盔 '+h:'')+' = <b>'+(p+h)+'</b></li>');});
+ const C=s.card?25:0;if(C)lines.push('<li>U-Glisse 卡：<b>25</b></li>');
+ const tot=L+T+Rn+wr+C;$('total').textContent=(Math.round(tot*100)/100).toString();
+ lines.push('<li class="mute">雪票 '+L+'，车 '+T+'，租雪具 '+(Rn+wr)+(C?'，卡 25':'')+'</li>');
+ $('out').innerHTML=lines.join('');$('hints').innerHTML=hints.join('<br>');}
+const P={rec:{s:['none','a2_free','ch_mini','ch_mini','ch_mini','ch_mini','ch_mini','none','none'],card:false,board:'ski',a2t:'22'},
+ fri:{s:['a2_free','a2_free','ch_mini','ch_mini','ch_mini','ch_mini','ch_mini','none','none'],card:false,board:'ski',a2t:'22'},
+ sb:{s:['none','a2_free','ch_mini','ch_mini','ch_mini','ch_mini','ch_mini','none','none'],card:false,board:'sb',a2t:'22'},
+ a2card:{s:['none','a2_free','ch_mini','ch_mini','ch_mini','ch_full','none','none','a2_full'],card:true,board:'ski',a2t:'17'},
+ a2nocard:{s:['none','a2_free','ch_mini','ch_mini','ch_mini','ch_full','none','none','a2_full'],card:false,board:'ski',a2t:'17'}};
+function preset(k){const p=P[k];p.s.forEach((v,i)=>$('d'+i).value=v);$('card').checked=p.card;$('board').value=p.board;$('a2t').value=p.a2t;$('sunT').value=p.sunT||'22';
+ document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('on',b.dataset.p===k));calc();}
+document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>preset(b.dataset.p));
+document.querySelectorAll('select,input').forEach(e=>e.addEventListener('change',()=>{document.querySelectorAll('#presets button').forEach(b=>b.classList.remove('on'));calc();}));
+preset('rec');
+</script>
+</body>
+</html>
